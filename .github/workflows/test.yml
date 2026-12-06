@@ -26,6 +26,8 @@ jobs:
           git rev-parse HEAD
       - name: Run independent tool tests
         run: python -B -m unittest discover -s . -p test_tool.py -v
+      - name: Run release encoding regression
+        run: python -B -m unittest discover -s scripts -p test_release_encoding.py -v
       - name: Validate standalone source and documentation
         run: python -B scripts/validate_release.py
       - name: Run README synthetic examples and CLI checks
